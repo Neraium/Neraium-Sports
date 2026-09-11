@@ -3,3 +3,11 @@ __pycache__/
 *.pyc
 data/raw/
 data/processed/
+
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+results/nfl/runs/
