@@ -22,8 +22,9 @@ def safe_rate(series: pd.Series) -> float:
     return float(values.mean()) if len(values) else 0.0
 
 
-def aggregate_team_game(group: pd.DataFrame) -> pd.Series:
-    offense = group[group["posteam"].notna()].copy()
+def aggregate_team_game(game: pd.DataFrame, team: str) -> pd.Series:
+    game = game.sort_values("play_id").copy()
+    offense = game[game["posteam"] == team].copy()
     scrimmage = offense[offense["play_type"].isin(["run", "pass"])].copy()
 
     if scrimmage.empty:
@@ -34,10 +35,11 @@ def aggregate_team_game(group: pd.DataFrame) -> pd.Series:
         + pd.to_numeric(scrimmage.get("fumble_lost", 0), errors="coerce").fillna(0)
     )
 
-    early = scrimmage[pd.to_numeric(scrimmage.get("down"), errors="coerce").isin([1, 2])]
+    downs = pd.to_numeric(scrimmage.get("down"), errors="coerce")
+    early = scrimmage[downs.isin([1, 2])]
     pass_early = pd.to_numeric(early.get("pass", 0), errors="coerce").fillna(0)
 
-    third = scrimmage[pd.to_numeric(scrimmage.get("down"), errors="coerce") == 3]
+    third = scrimmage[downs == 3]
     third_converted = pd.to_numeric(
         third.get("third_down_converted", 0), errors="coerce"
     ).fillna(0)
@@ -45,11 +47,9 @@ def aggregate_team_game(group: pd.DataFrame) -> pd.Series:
     yards = pd.to_numeric(scrimmage.get("yards_gained"), errors="coerce")
     explosive = (yards >= 20).astype(float) if len(yards) else pd.Series(dtype=float)
 
-    last = group.sort_values("play_id").tail(1)
-    home_team = last["home_team"].iloc[0]
-    away_team = last["away_team"].iloc[0]
-    team = group["posteam"].dropna().iloc[0]
-
+    last = game.tail(1)
+    home_team = str(last["home_team"].iloc[0])
+    away_team = str(last["away_team"].iloc[0])
     home_score = pd.to_numeric(last["total_home_score"], errors="coerce").iloc[0]
     away_score = pd.to_numeric(last["total_away_score"], errors="coerce").iloc[0]
 
@@ -130,15 +130,19 @@ def main() -> None:
     pbp = pbp[pbp["season"] == SEASON].copy()
     pbp.to_parquet(RAW_OUT, index=False)
 
-    team_plays = pbp[pbp["posteam"].notna()].copy()
     grouped = []
-    for (game_id, week, team), group in team_plays.groupby(
-        ["game_id", "week", "posteam"], sort=True
-    ):
-        row = aggregate_team_game(group)
-        row["GAME_ID"] = game_id
-        row["WEEK"] = int(week)
-        grouped.append(row)
+    for (game_id, week), game in pbp.groupby(["game_id", "week"], sort=True):
+        if game.empty:
+            continue
+
+        last = game.sort_values("play_id").tail(1)
+        teams = [str(last["home_team"].iloc[0]), str(last["away_team"].iloc[0])]
+
+        for team in teams:
+            row = aggregate_team_game(game, team)
+            row["GAME_ID"] = game_id
+            row["WEEK"] = int(week)
+            grouped.append(row)
 
     features = pd.DataFrame(grouped)
     features = add_rolling_features(features)
