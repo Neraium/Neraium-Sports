@@ -1,0 +1,25 @@
+{
+  "config": {
+    "book": "fanduel",
+    "max_quote_age_hours": 24,
+    "model": "logistic-C0.1-v1; weekly-refit; median+missing-indicators; no-tuning"
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "git_revision": "23e7f60910ab2d445338f111d26960b689ea0751",
+  "inputs": {
+    "data/processed/nfl/analysis-2026-final/matchups.parquet": "dc819b3568c0b2be617c8f6d96b93704d129630c26fd3d3475d27702fa142cc8"
+  },
+  "outputs": {
+    "predictions.parquet": "29dc23064b51f95a7b1cd62008681519d3714de9ab54a95e9cace406f0cb1099",
+    "report.json": "5ecfac47f8f6f425c2845bb388bd08f42bc1f5f4dad902635a6aebdfaa4f5d97"
+  },
+  "run_id": "8142f132e46e4a4b0b889fa2afdd8914bc70635ed2fc800b2e90c9c38528021a",
+  "source_sha256": "8ddca6ffae221e7b0b45236edb18d9286f08e56499d4138268cf3a7c1f08bad8",
+  "version": "nfl-v2.0"
+}

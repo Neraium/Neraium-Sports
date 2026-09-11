@@ -1,0 +1,23 @@
+{
+  "config": {
+    "decision_hours": 24.0
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "git_revision": "23e7f60910ab2d445338f111d26960b689ea0751",
+  "inputs": {
+    "data/processed/nfl/build-2026-final/games.parquet": "28f6477077a6cb029457e908f5ec806ab3fe41c8d3b143d5023a334568426a9c",
+    "data/processed/nfl/build-2026-final/team_games.parquet": "4abc17abffbc32463e5357dbf4c6538bae4824799491260413f7661eba49bd3a"
+  },
+  "outputs": {
+    "matchups.parquet": "dc819b3568c0b2be617c8f6d96b93704d129630c26fd3d3475d27702fa142cc8"
+  },
+  "run_id": "9b6f81b6374475333f5e95dc28aebb3856508086ade42859422481be94a96ad4",
+  "source_sha256": "8ddca6ffae221e7b0b45236edb18d9286f08e56499d4138268cf3a7c1f08bad8",
+  "version": "nfl-v2.0"
+}

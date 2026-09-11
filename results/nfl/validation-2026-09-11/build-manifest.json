@@ -1,0 +1,40 @@
+{
+  "config": {
+    "availability_lag_hours": 48,
+    "ep": "prior-season-next-score-binned-shrink50-v1",
+    "seasons": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ]
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "git_revision": "0b7f71dc7777cce3e635810c4300ce2ef83dfe66",
+  "inputs": {
+    "data/raw/nfl/research-v1/games.csv": "1b0064bafc91f354582602f046f299025b35c8b711a6175ae4ee798fedca4bb7",
+    "data/raw/nfl/research-v1/pbp_2021.parquet": "333ad34378e5339d5172717cc83378e908daf02c8699416ab3e17c2ec10f78d8",
+    "data/raw/nfl/research-v1/pbp_2022.parquet": "931121d8897779d7944e2a293e92ed8799c8e5cceef84096ac42339003fedc09",
+    "data/raw/nfl/research-v1/pbp_2023.parquet": "bd3484731408def6b0ec93225bba2bd7b2c65769ca707a2b9444d891abdc6776",
+    "data/raw/nfl/research-v1/pbp_2024.parquet": "3fd2896bc0b911b615142d2f1fabae54a4bbba5ab7b73b28187b118ef8af6a3b",
+    "data/raw/nfl/research-v1/pbp_2025.parquet": "c6ecedd6d678cc37ed316b23ef84ee1ec6abb69c514bb11868a7ebd5a367df29",
+    "data/raw/nfl/research-v1/pbp_2026.parquet": "149b3a9077cb7891b3a4fcd2c9b926a495e72f66ca2b77dc4418f3f530f0fe50"
+  },
+  "outputs": {
+    "games.parquet": "28f6477077a6cb029457e908f5ec806ab3fe41c8d3b143d5023a334568426a9c",
+    "market_references.csv": "0ea29ebaff2b2adb0db666b5669f5bee9aa233a833118206d59890ed1cb9fcc2",
+    "quality.json": "cfa51bbc43964f8cf29f96a5bcbb940b4928481ca16c9b5dcd550f5a0cd8b892",
+    "team_games.parquet": "4abc17abffbc32463e5357dbf4c6538bae4824799491260413f7661eba49bd3a"
+  },
+  "run_id": "81725ad51893866704c68cf1a42c9e4d327f89a2f2123fe724d5ab6e657cde9f",
+  "source_sha256": "8ddca6ffae221e7b0b45236edb18d9286f08e56499d4138268cf3a7c1f08bad8",
+  "version": "nfl-v2.0"
+}

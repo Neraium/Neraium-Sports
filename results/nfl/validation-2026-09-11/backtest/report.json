@@ -1,0 +1,23 @@
+{
+  "interpretation": "Research candidates include PASS and are diagnostic only. Grades use earlier OOS evidence. Absence of timestamped quotes is absence of evidence, not a zero-return backtest.",
+  "oos_game_markets": 0,
+  "quoted_game_markets": 0,
+  "reason": "No eligible OOS predictions; supply timestamped two-sided quotes and sufficient training history",
+  "research_candidates": {
+    "hit_rate": null,
+    "n": 0,
+    "net_units": 0.0,
+    "roi": null,
+    "units": 0.0
+  },
+  "scheduled_games": 1696,
+  "staking": "1 unit risked per selection; pushes returned; American odds paid",
+  "status": "NO_VALIDATED_EDGE",
+  "validated_bets": {
+    "hit_rate": null,
+    "n": 0,
+    "net_units": 0.0,
+    "roi": null,
+    "units": 0.0
+  }
+}
