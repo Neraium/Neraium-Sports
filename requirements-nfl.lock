@@ -1,0 +1,42 @@
+cloudpickle==3.1.2
+    # via joblib
+iniconfig==2.3.0
+    # via pytest
+joblib==1.6.0
+    # via scikit-learn
+narwhals==2.26.0
+    # via scikit-learn
+numpy==2.4.6
+    # via
+    #   neraium-sports (pyproject.toml)
+    #   pandas
+    #   scikit-learn
+    #   scipy
+packaging==26.3
+    # via pytest
+pandas==2.3.3
+    # via neraium-sports (pyproject.toml)
+pluggy==1.6.0
+    # via pytest
+pyarrow==23.0.1
+    # via neraium-sports (pyproject.toml)
+pygments==2.21.0
+    # via pytest
+pytest==9.1.1
+    # via neraium-sports (pyproject.toml)
+python-dateutil==2.9.0.post0
+    # via pandas
+pytz==2026.3.post1
+    # via pandas
+scikit-learn==1.9.1
+    # via neraium-sports (pyproject.toml)
+scipy==1.17.1
+    # via
+    #   neraium-sports (pyproject.toml)
+    #   scikit-learn
+six==1.17.0
+    # via python-dateutil
+threadpoolctl==3.6.0
+    # via scikit-learn
+tzdata==2026.3
+    # via pandas
