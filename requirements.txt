@@ -2,4 +2,6 @@ pandas
 numpy
 nba_api
 scikit-learn
+scipy
 matplotlib
+pyarrow
