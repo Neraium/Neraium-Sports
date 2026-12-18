@@ -1,0 +1,29 @@
+{
+  "config": {
+    "as_of": "2026-09-11 02:00:00+00:00",
+    "book": "fanduel",
+    "days": 7,
+    "max_quote_age_hours": 24,
+    "model": "logistic-C0.1-v1; weekly-refit; median+missing-indicators; no-tuning"
+  },
+  "dependencies": {
+    "numpy": "2.4.6",
+    "pandas": "2.3.3",
+    "pyarrow": "23.0.1",
+    "scikit-learn": "1.9.1",
+    "scipy": "1.17.1"
+  },
+  "git_revision": "23e7f60910ab2d445338f111d26960b689ea0751",
+  "inputs": {
+    "data/processed/nfl/analysis-2026-final/matchups.parquet": "dc819b3568c0b2be617c8f6d96b93704d129630c26fd3d3475d27702fa142cc8",
+    "data/processed/nfl/build-2026-final/games.parquet": "28f6477077a6cb029457e908f5ec806ab3fe41c8d3b143d5023a334568426a9c",
+    "data/processed/nfl/build-2026-final/team_games.parquet": "4abc17abffbc32463e5357dbf4c6538bae4824799491260413f7661eba49bd3a"
+  },
+  "outputs": {
+    "board.csv": "fa25fe6bfeb60d9f7f296e6d7c271534dbbd72c1396bf57984027c98c6147c5d",
+    "recommendations.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+  },
+  "run_id": "a9248a3879807d5cc241bc945eb5ee4a5740c1933d5c50b352e5a9025b34f23f",
+  "source_sha256": "8ddca6ffae221e7b0b45236edb18d9286f08e56499d4138268cf3a7c1f08bad8",
+  "version": "nfl-v2.0"
+}
